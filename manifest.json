@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Real Magus Member Body Replacer",
+  "version": "0.1.0",
+  "description": "Replace the magus.ink member page body with the bundled body.html.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://magus.ink/member*",
+        "http://magus.ink/member*"
+      ],
+      "js": [
+        "src/body-replacer.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "body.html"
+      ],
+      "matches": [
+        "https://magus.ink/*",
+        "http://magus.ink/*"
+      ]
+    }
+  ]
+}
